@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Administrativo — Bendita Pizza</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- =====================================================
+       SIDEBAR — navegação lateral fixa
+       ===================================================== -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-logo">
+      <img src="logo.png" alt="Bendita Pizza" id="sidebarLogo" />
+      <div class="sidebar-brand">
+        <span class="brand-name">Bendita Pizza</span>
+        <span class="brand-sub">Painel Admin</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Menu principal">
+      <ul>
+        <!-- data-page: identificador da aba que será ativada ao clicar -->
+        <li class="nav-item" data-page="dashboard">
+          <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+        </li>
+        <li class="nav-item active" data-page="cardapio">
+          <span class="nav-icon">🍕</span><span class="nav-label">Cardápio</span>
+        </li>
+        <li class="nav-item" data-page="pedidos">
+          <span class="nav-icon">📦</span><span class="nav-label">Pedidos</span>
+        </li>
+        <li class="nav-item" data-page="clientes">
+          <span class="nav-icon">👥</span><span class="nav-label">Clientes</span>
+        </li>
+        <li class="nav-item" data-page="relatorios">
+          <span class="nav-icon">📊</span><span class="nav-label">Relatórios</span>
+        </li>
+        <li class="nav-item" data-page="configuracoes">
+          <span class="nav-icon">⚙️</span><span class="nav-label">Configurações</span>
+        </li>
+      </ul>
+    </nav>
+
+    <button class="sidebar-logout" id="btnLogout">
+      <span>🚪</span> Sair
+    </button>
+  </aside>
+
+  <!-- Overlay escuro para fechar sidebar no mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- =====================================================
+       ÁREA PRINCIPAL
+       ===================================================== -->
+  <div class="main-wrap">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="topbar-title">
+        <h1 id="topbarTitle">Cardápio</h1>
+      </div>
+
+      <div class="topbar-user">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div class="user-info">
+          <span class="user-name"  id="userName">Administrador</span>
+          <span class="user-email" id="userEmail">admin@benditapizza.com</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================
+         PÁGINAS (abas) — apenas a ativa fica visível
+         =================================================== -->
+    <main class="content">
+
+      <!-- ─────────────── ABA: DASHBOARD ─────────────── -->
+      <section class="page" id="page-dashboard">
+        <div class="welcome-banner">
+          <div class="welcome-text">
+            <h2>Bem-vindo de volta! 👋</h2>
+            <p id="welcomeMsg">Aqui está o resumo do dia.</p>
+          </div>
+          <div class="welcome-date" id="welcomeDate"></div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" style="--accent:var(--red)">
+            <div class="stat-icon">🍕</div>
+            <div class="stat-body">
+              <span class="stat-value" id="statPedidos">0</span>
+              <span class="stat-label">Pedidos Hoje</span>
+            </div>
+            <div class="stat-trend up">▲ 12%</div>
+          </div>
+          <div class="stat-card" style="--accent:var(--brown-mid)">
+            <div class="stat-icon">💰</div>
+            <div class="stat-body">
+              <span class="stat-value" id="statReceita">R$ 0</span>
+              <span class="stat-label">Receita Hoje</span>
+            </div>
+            <div class="stat-trend up">▲ 8%</div>
+          </div>
+          <div class="stat-card" style="--accent:#C0392B">
+            <div class="stat-icon">👥</div>
+            <div class="stat-body">
+              <span class="stat-value" id="statClientes">0</span>
+              <span class="stat-label">Novos Clientes</span>
+            </div>
+            <div class="stat-trend down">▼ 3%</div>
+          </div>
+          <div class="stat-card" style="--accent:#7B4B2A">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-body">
+              <span class="stat-value" id="statAvaliacao">0.0</span>
+              <span class="stat-label">Avaliação Média</span>
+            </div>
+            <div class="stat-trend up">▲ 0.2</div>
+          </div>
+        </div>
+
+        <div class="bottom-grid">
+          <section class="card table-card">
+            <div class="card-header">
+              <h3>Pedidos Recentes</h3>
+              <span class="badge">Hoje</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>Cliente</th><th>Item</th><th>Total</th><th>Status</th></tr>
+                </thead>
+                <tbody id="ordersTable"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card ranking-card">
+            <div class="card-header">
+              <h3>Mais Pedidos</h3>
+              <span class="badge">Semana</span>
+            </div>
+            <ul class="ranking-list" id="rankingList"></ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- ─────────────── ABA: CARDÁPIO ─────────────── -->
+      <section class="page active" id="page-cardapio">
+
+        <!-- ── 1. CAPA DA PIZZARIA ── -->
+        <div class="store-cover-wrap">
+          <!-- Imagem de capa (fundo) -->
+          <div class="store-cover" id="storeCover">
+            <!-- Placeholder padrão com gradiente; substituído por imagem real -->
+            <div class="cover-placeholder" id="coverPlaceholder">
+              <span>🍕</span>
+              <p>Clique para adicionar uma capa</p>
+            </div>
+            <img id="coverImg" src="" alt="Capa da pizzaria" style="display:none" />
+
+            <!-- Botão de editar capa (ícone câmera) -->
+            <label class="cover-edit-btn" for="inputCover" title="Alterar capa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              Alterar Capa
+            </label>
+            <!-- Input file oculto para capa -->
+            <input type="file" id="inputCover" accept="image/*" hidden />
+          </div>
+
+          <!-- ── 2. LOGO SOBRE A CAPA ── -->
+          <div class="store-logo-wrap">
+            <div class="store-logo-ring">
+              <img id="storeLogo" src="logo.png" alt="Logo da pizzaria" />
+              <!-- Botão de editar logo -->
+              <label class="logo-edit-btn" for="inputLogo" title="Alterar logo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </label>
+              <input type="file" id="inputLogo" accept="image/*" hidden />
+            </div>
+
+            <!-- ── 3. NOME DA PIZZARIA (editável) ── -->
+            <div class="store-name-wrap">
+              <h2 class="store-name" id="storeName" contenteditable="false">Bendita Pizza</h2>
+              <button class="btn-edit-name" id="btnEditName" title="Editar nome">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              </button>
+              <button class="btn-save-name" id="btnSaveName" style="display:none" title="Salvar nome">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div><!-- /store-cover-wrap -->
+
+        <!-- ── CATEGORIAS DO CARDÁPIO ── -->
+        <div class="categories-section">
+
+          <div class="categories-header">
+            <div>
+              <h3>Categorias do Cardápio</h3>
+              <p class="categories-sub">Organize os itens do seu cardápio por categorias</p>
+            </div>
+            <button class="btn-add-category" id="btnAddCategory">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              Adicionar Categoria
+            </button>
+          </div>
+
+          <!-- Formulário inline para nova categoria (oculto por padrão) -->
+          <div class="category-form" id="categoryForm" style="display:none">
+            <div class="category-form-inner">
+              <input
+                type="text"
+                id="categoryInput"
+                placeholder="Ex.: Pizzas Tradicionais"
+                maxlength="40"
+              />
+              <div class="category-form-actions">
+                <button class="btn-confirm" id="btnConfirmCategory">Salvar</button>
+                <button class="btn-cancel"  id="btnCancelCategory">Cancelar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista dinâmica de categorias (preenchida pelo JS) -->
+          <ul class="category-list" id="categoryList">
+            <!-- Itens são inseridos dinamicamente -->
+          </ul>
+
+          <!-- Estado vazio (exibido quando não há categorias) -->
+          <div class="empty-state" id="emptyCategories" style="display:none">
+            <span>📋</span>
+            <p>Nenhuma categoria ainda.<br>Clique em "Adicionar Categoria" para começar.</p>
+          </div>
+
+        </div><!-- /categories-section -->
+      </section>
+
+      <!-- ─────────────── ABA: PEDIDOS ─────────────── -->
+      <section class="page" id="page-pedidos">
+        <div class="page-placeholder">
+          <span>📦</span>
+          <h3>Pedidos</h3>
+          <p>Módulo de pedidos em desenvolvimento.</p>
+        </div>
+      </section>
+
+      <!-- ─────────────── ABA: CLIENTES ─────────────── -->
+      <section class="page" id="page-clientes">
+        <div class="page-placeholder">
+          <span>👥</span>
+          <h3>Clientes</h3>
+          <p>Módulo de clientes em desenvolvimento.</p>
+        </div>
+      </section>
+
+      <!-- ─────────────── ABA: RELATÓRIOS ─────────────── -->
+      <section class="page" id="page-relatorios">
+        <div class="page-placeholder">
+          <span>📊</span>
+          <h3>Relatórios</h3>
+          <p>Módulo de relatórios em desenvolvimento.</p>
+        </div>
+      </section>
+
+      <!-- ─────────────── ABA: CONFIGURAÇÕES ─────────────── -->
+      <section class="page" id="page-configuracoes">
+        <div class="page-placeholder">
+          <span>⚙️</span>
+          <h3>Configurações</h3>
+          <p>Módulo de configurações em desenvolvimento.</p>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /main-wrap -->
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
